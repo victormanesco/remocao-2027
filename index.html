@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remoção 2027 · Melhores escolas</title>
+<meta name="description" content="Painel de apoio à decisão para a remoção bienal de professores da rede municipal: o professor informa o CEP e as modalidades desejadas em ordem de prioridade e recebe um ranking de escolas por distância, vagas e um índice estimado de competitividade. Tem mapa vetorial das escolas, tabela filtrável, comparador de até cinco escolas e exportação para Excel e PDF. Lembra um buscador de vagas com mapa e placar colorido.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="leaflet.css">
+<style>#map{width:100%;height:100%}.mapbox.adj #map{cursor:crosshair}.mtools{z-index:500}.mleg,.hint{z-index:500}.pop{z-index:600}.pk span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#04140d;color:#fff;font:800 12px/1 'Schibsted Grotesk',sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}.hm{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.leaflet-container{font-family:'Schibsted Grotesk',sans-serif}.rt{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-weight:600;color:var(--emd)}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b120e,#e8f4ee);--mut:light-dark(#4d5a53,#9fb5aa);--line:light-dark(#dfe6e2,#1d3a2c);--card:light-dark(#f6f8f7,#0a2218);--em:#00a86b;--emd:light-dark(#007a4e,#3fd19a);--pink:light-dark(#ffd6e0,#4a1d2a);--pinkink:light-dark(#5c1426,#ffd6e0);--g:#0e9f5a;--b:#2563eb;--y:#c99700;--r:#d8343f;--gbg:light-dark(#dcf5e8,#0d3a25);--bbg:light-dark(#e1eaff,#13224a);--ybg:light-dark(#fff2c7,#3d3108);--rbg:light-dark(#ffe0e2,#45141a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:8px 14px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+input,select{min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;width:100%}
+label{font-size:14px;font-weight:600;color:var(--mut);display:block;margin-bottom:4px}
+.muted{color:var(--mut)}.small{font-size:14px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.f0{background:var(--gbg);color:var(--g)}.f1{background:var(--bbg);color:var(--b)}.f2{background:var(--ybg);color:light-dark(#8a6700,#f5cf4a)}.f3{background:var(--rbg);color:var(--r)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--em);color:#04140d}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+.top h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;letter-spacing:-.02em}
+.top p{margin:10px 0 0;max-width:62ch;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.fact{background:#04140d;color:#fff;border-radius:12px;padding:10px 14px;min-width:120px}
+.fact b{display:block;font-size:28px;line-height:1.05}
+.fact span{font-size:13px;opacity:.85}
+@media(max-width:760px){.top .wrap{grid-template-columns:1fr}.facts{justify-content:flex-start}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div>
+   <h1>Remoção 2027: onde vale a pena concorrer</h1>
+   <p>Informe seu CEP e as modalidades que você quer, em ordem de prioridade. O painel cruza a Grade de Vagas oficial com a distância até cada EMEB e devolve as escolas que mais combinam com você.</p>
+  </div>
+  <div class="facts">
+   <div class="fact"><b id="fEsc">177</b><span>EMEBs na grade</span></div>
+   <div class="fact"><b id="fVag">1.829</b><span>vagas oficiais</span></div>
+   <div class="fact"><b>15</b><span>categorias</span></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);gap:24px;align-items:start}
+.colL{display:grid;gap:28px}
+.colR{position:sticky;top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,110px);gap:10px}
+.loc{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px dashed var(--line);font-size:14px}
+.prefs{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.prefs li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 8px}
+.prefs .n{width:30px;height:30px;border-radius:50%;background:#04140d;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+:root[data-theme=dark] .prefs .n{background:var(--em);color:#04140d}
+.prefs li:first-child .n{background:var(--em);color:#04140d}
+.prefs .t{font-size:14px;line-height:1.3}
+.prefs .t small{display:block;color:var(--mut);font-size:13px}
+.ic{min-width:44px;min-height:44px;padding:0;border:0;background:transparent;font-size:18px;color:var(--mut)}
+.ic:hover{color:var(--ink)}
+.acts{display:flex}
+.go{width:100%;margin-top:16px;background:#04140d;color:#fff;border-color:#04140d;font-size:17px;font-weight:800;letter-spacing:.01em;min-height:52px}
+:root[data-theme=dark] .go{background:var(--em);color:#04140d;border-color:var(--em)}
+.go:hover{filter:brightness(1.15)}
+.ghost{background:transparent}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mapbox{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:light-dark(#eef4f1,#061b12);height:calc(100vh - 70px);min-height:420px;max-height:900px;touch-action:none}
+.mapbox svg{width:100%;height:100%;display:block;cursor:grab}
+.mapbox svg.adj{cursor:crosshair}
+.mtools{position:absolute;top:10px;right:10px;display:grid;gap:6px}
+.mtools button{background:var(--bg);min-width:44px;padding:0 10px;font-size:15px}
+.mleg{position:absolute;left:10px;bottom:10px;background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:10px;padding:8px 10px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 12px;max-width:calc(100% - 20px)}
+.mleg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.pop{position:absolute;z-index:3;width:min(320px,calc(100% - 20px));background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.22);font-size:14px}
+.pop h3{font-size:16px;margin-right:30px}
+.pop .x{position:absolute;top:4px;right:4px}
+.pop table{width:100%;border-collapse:collapse;margin-top:8px}
+.pop td{padding:3px 0;border-bottom:1px solid var(--line)}
+.pop td:last-child{text-align:right;font-weight:700}
+.pop tr.sel td{color:var(--emd)}
+.m-bg{fill:light-dark(#e4ece8,#04140d)}.m-mun{fill:light-dark(#ffffff,#0a2218);stroke:light-dark(#04140d,#3fd19a)}.m-reg{fill:light-dark(#f3f6f4,#071a12);stroke:light-dark(#9aa9a1,#2a4a3c)}.mm{fill:light-dark(#7d8a83,#6f8a7d);font-weight:600}.m-sec{stroke:light-dark(#c9d3ce,#24453a)}.m-pri{stroke:light-dark(#aab7b0,#2f5a4a)}.m-tru{stroke:light-dark(#f0a8b8,#7a3a4a)}.m-mot{stroke:light-dark(#e88aa0,#a04a60)}.m-lbl{fill:light-dark(#4d5a53,#9fb5aa)}.m-off{fill:light-dark(#b9c4be,#3a5247)}.m-on{fill:#04140d;stroke:#00a86b}:root[data-theme=dark] .m-on{fill:#e8f4ee}
+.m-focus{fill:none;stroke:#d8343f;stroke-width:3}
+.m-pick circle{fill:#04140d;stroke:#fff}.m-pick text{fill:#fff;font-weight:800}
+:root[data-theme=dark] .m-pick circle{fill:#ffd6e0;stroke:#04140d}:root[data-theme=dark] .m-pick text{fill:#04140d}
+.hint{position:absolute;top:10px;left:10px;right:70px;background:var(--pink);color:var(--pinkink);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 18px;margin-top:14px}
+.sum div{border-left:3px solid var(--em);padding-left:10px}
+.sum span{display:block;font-size:13px;color:var(--mut)}
+.sum b{font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:18px}
+.kpi{border-radius:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line)}
+.kpi b{display:block;font-size:clamp(28px,3vw,38px);line-height:1;font-weight:800}
+.kpi span{font-size:13px;color:var(--mut)}
+.kpi:first-child{background:var(--em);border-color:var(--em);color:#04140d}.kpi:first-child span{color:#04140d}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.modes button[aria-pressed=true]{background:#04140d;color:#fff;border-color:#04140d}
+:root[data-theme=dark] .modes button[aria-pressed=true]{background:var(--em);color:#04140d;border-color:var(--em)}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:16px;text-align:center;color:var(--mut);margin-top:20px}
+.blk{border-top:6px solid #04140d;padding-top:22px}
+:root[data-theme=dark] .blk{border-top-color:var(--em)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px;align-items:end}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;color:var(--ink)}
+.chk input{width:20px;height:20px;min-height:0;accent-color:var(--em)}
+.selbar{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--pink);color:var(--pinkink)}
+.selbar b{font-size:15px;margin-right:auto}
+.selbar button{background:var(--bg);color:var(--ink)}
+.selbar .main{background:#04140d;color:#fff;border-color:#04140d}
+:root[data-theme=dark] .selbar .main{background:var(--em);color:#04140d;border-color:var(--em)}
+table.rk{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.rk th{font-size:13px;color:var(--mut);text-align:left;padding:8px 6px;border-bottom:2px solid var(--ink);white-space:nowrap;cursor:pointer;user-select:none}
+.rk th[aria-sort]::after{content:" ▾";color:var(--emd)}
+.rk th[aria-sort=ascending]::after{content:" ▴"}
+.rk td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.rk td.num{text-align:right;font-variant-numeric:tabular-nums}
+.rk .pos{font-weight:800;font-size:17px}
+.rk .esc{font-weight:700;cursor:pointer;color:inherit;background:none;border:0;padding:0;min-height:0;text-align:left;font-size:inherit}
+.rk .esc:hover{text-decoration:underline}
+.rk small{display:block;color:var(--mut);font-weight:400}
+.rk tr.cur td{background:var(--ybg)}
+.rk tr.picked td{background:light-dark(#fff3f6,#2a1219)}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-top:5px;overflow:hidden;min-width:50px}
+.bar i{display:block;height:100%;border-radius:4px}
+.rk input{width:22px;height:22px;min-height:0;accent-color:var(--em)}
+.pick{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.pick span{min-width:24px;height:24px;border-radius:12px;background:#04140d;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;padding:0 6px}
+:root[data-theme=dark] .pick span{background:var(--pink);color:#04140d}
+.pick span:empty{display:none}
+.more{margin-top:12px}
+.exp{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:980px){.lay{display:flex;flex-direction:column}.colR{order:-1;position:sticky;top:0;z-index:6;width:100%}.colR .mapbox{height:34vh;min-height:220px}.colR>p{display:none}.selbar{position:static}.pop.dock{max-height:calc(100% - 20px);overflow:auto}}
+.pop.dock{left:10px!important;top:10px!important;max-height:calc(100% - 70px);overflow:auto}
+</style>
+<section class="band" style="padding-top:28px">
+ <div class="wrap lay">
+  <div class="colL">
+  <div class="card" id="perfil">
+   <h2>Meu perfil e preferências</h2>
+   <p class="muted small" style="margin:6px 0 14px">Seus dados ficam só neste navegador.</p>
+   <div class="row">
+    <div><label for="cep">CEP de residência</label><input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="09750-000" maxlength="9"></div>
+    <div><label for="num">Número</label><input id="num" inputmode="numeric" placeholder="opcional"></div>
+   </div>
+   <div class="btns"><button id="bLoc">Localizar CEP</button><button id="bAdj" class="ghost">Ajustar no mapa</button></div>
+   <p class="muted small" id="rmsg" style="margin:6px 0 0;order:2"></p><div class="loc" id="loc">Nenhuma localização ainda. Digite o CEP ou clique em “Ajustar no mapa” e marque sua casa.</div>
+
+   <h3 style="margin-top:22px">Preferências em ordem de prioridade</h3>
+   <div class="row" style="grid-template-columns:minmax(0,1fr) auto;margin-top:10px">
+    <div><label for="selCat">Modalidade · jornada · período</label><select id="selCat"></select></div>
+    <div style="align-self:end"><button id="bAdd">Adicionar</button></div>
+   </div>
+   <ol class="prefs" id="prefs"></ol>
+   <p class="muted small" id="prefHint" style="margin:8px 0 0">A 1ª preferência pesa mais; as seguintes, progressivamente menos. Use as setas para reordenar.</p>
+
+   <div style="margin-top:18px"><label for="dmax">Distância máxima: <span id="dmaxv">sem limite</span></label><input id="dmax" type="range" min="0" max="30" step="1" value="0" style="padding:0;border:0;min-height:36px;accent-color:var(--em)"></div>
+   <button class="go" id="bGo">GERAR MINHAS MELHORES OPÇÕES</button>
+   <div class="btns"><button id="bReset" class="ghost">Reiniciar consulta</button></div>
+  </div>
+
+  <div class="blk" id="resultados">
+   <h2 id="resTitle">Seu ranking aparece aqui</h2>
+   <div class="sum" id="sum"></div>
+   <div class="kpis" id="kpis"></div>
+   <div class="modes" role="group" aria-label="Modo de classificação">
+    <button data-m="eq" aria-pressed="true">Melhor equilíbrio</button>
+    <button data-m="dist" aria-pressed="false">Menor distância</button>
+    <button data-m="vag" aria-pressed="false">Maior disponibilidade</button>
+    <button data-m="chance" aria-pressed="false">Maior chance estimada</button>
+   </div>
+   <p class="muted small" id="modeTxt" style="margin:8px 0 0"></p>
+   <div class="empty" id="empty">Cadastre ao menos uma preferência e clique em <b>Gerar minhas melhores opções</b>.</div>
+  </div>
+
+  <div class="blk" id="painelRanking" hidden>
+   <h2>Ranking das escolas</h2>
+   <p class="muted small" style="margin:6px 0 0">Clique no nome da escola para vê-la no mapa (ou clique na escola no mapa para achá-la na lista). Marque “Escolher” na ordem em que quer as escolas na sua lista.</p>
+   <div class="filters">
+    <div><label for="fMod">Modalidade</label><select id="fMod"></select></div>
+    <div><label for="fPer">Período</label><select id="fPer"></select></div>
+    <div><label for="fJor">Jornada</label><select id="fJor"></select></div>
+    <div><label for="fVag">Vagas mínimas</label><input id="fVag" type="number" min="1" step="1" placeholder="1"></div>
+    <div><label for="fDist">Distância até (km)</label><input id="fDist" type="number" min="0" step="0.5" placeholder="qualquer"></div>
+    <div><label for="fScope">Preferências</label><select id="fScope"><option value="all">Todas</option><option value="1">Só a 1ª</option><option value="rest">Só as demais</option></select></div>
+    <label class="chk"><input type="checkbox" id="fOne" checked> Uma linha por escola</label>
+   </div>
+   <div class="selbar" id="selbar"><b id="selCount">Nenhuma escola escolhida</b><button class="main" id="bMyList" disabled>Gerar minha lista</button><button id="bClearPick" disabled>Limpar seleção</button></div>
+   <div class="scroll"><table class="rk stack" id="tbl"><thead><tr>
+    <th>Escolher</th><th data-s="rank">#</th><th data-s="nome">Escola</th><th data-s="pref">Pref.</th><th data-s="cat">Categoria</th><th data-s="v" class="num">Vagas</th><th data-s="d" class="num">Distância</th><th data-s="chance">Competitividade · recomendação</th><th>Comparar</th>
+   </tr></thead><tbody></tbody></table></div>
+   <button class="more" id="bMore" hidden>Mostrar mais</button>
+   <p class="muted small" id="tblInfo"></p>
+   <div class="exp"><button id="bXlsx">Exportar Excel</button><button id="bPdf">Exportar PDF</button><button id="bCsv" class="ghost">Copiar como CSV</button><span class="muted small" id="expMsg" style="align-self:center"></span></div>
+  </div>
+
+  <div class="blk" id="painelLista" hidden>
+   <h2>Minha lista de escolhas</h2>
+   <p class="muted small" style="margin:6px 0 0">Na ordem em que você escolheu. Reordene com as setas; os números aparecem no mapa.</p>
+   <div class="scroll"><table class="rk stack" id="tblLista"><thead><tr><th>Ordem</th><th>Escola</th><th>Pref.</th><th>Categoria</th><th class="num">Vagas</th><th class="num">Distância</th><th>Competitividade · recomendação</th><th></th></tr></thead><tbody></tbody></table></div>
+   <div class="exp"><button id="bLXlsx">Exportar lista em Excel</button><button id="bLPdf">Exportar lista em PDF</button><button id="bLCsv" class="ghost">Copiar lista como CSV</button><span class="muted small" id="expMsgL" style="align-self:center"></span></div>
+  </div>
+  </div>
+
+  <div class="colR">
+   <div class="mapbox" id="mapbox">
+    <div id="map" role="region" aria-label="Mapa com as EMEBs de São Bernardo do Campo"></div>
+    <div class="mtools"><button id="zIn" aria-label="Aproximar">+</button><button id="zOut" aria-label="Afastar">−</button><button id="zAll" aria-label="Ver Grande São Paulo" title="Ver Grande São Paulo">⤢</button><button id="zSbc" aria-label="Ver São Bernardo do Campo" title="Ver São Bernardo do Campo" style="font-size:12px;font-weight:800">SBC</button></div>
+    <div class="mleg" id="mleg"></div>
+    <div class="hint" id="hint" hidden>Clique no mapa no ponto da sua residência.</div>
+    <div class="pop" id="pop" hidden></div>
+   </div>
+   <p class="muted small" style="margin:8px 2px 0">Mapa: © OpenStreetMap. Escolas nas coordenadas do mapa oficial da Secretaria de Educação. Arraste o pino vermelho para ajustar sua casa. Círculos maiores = mais vagas nas suas preferências; números = sua lista.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.ins .card h3{margin-bottom:6px}
+.ins ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.ins li{font-size:14px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.ins li b{font-weight:700;display:block}
+.ins li span{color:var(--mut)}
+#scat{width:100%;height:340px;display:block}
+.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.cmp th,.cmp td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp th{font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
+.cmp thead th{color:var(--ink);font-size:15px;font-weight:800}
+.cmp td.best{background:var(--gbg)}
+.rec{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--pink);color:var(--pinkink);font-size:16px}
+</style>
+<section class="band" id="painelExtra" style="padding-top:0" hidden>
+ <div class="wrap">
+  <h2>Distância × disponibilidade</h2>
+  <p class="muted" style="margin:6px 0 0">Cada ponto é uma combinação escola + preferência. Canto superior esquerdo: muitas vagas e perto de casa.</p>
+  <div class="card" style="margin-top:14px;padding:10px"><svg id="scat" role="img" aria-label="Gráfico de dispersão de distância por vagas"></svg></div>
+  <div class="ins" id="ins"></div>
+
+  <h2 style="margin-top:40px">Comparar escolas</h2>
+  <p class="muted" style="margin:6px 0 0" id="cmpHint">Marque até cinco escolas na coluna “Comparar” do ranking ou no mapa.</p>
+  <div class="scroll"><table class="cmp" id="cmp"></table></div>
+  <div class="rec" id="rec" hidden></div>
+ </div>
+</section>
+
+<style>
+.meth{background:#04140d;color:#e8f4ee}
+.meth a{color:#7fe0b6}
+.meth details{border-top:1px solid #1d3a2c;padding:12px 0}
+.meth summary{cursor:pointer;font-weight:700;font-size:17px;min-height:44px;display:flex;align-items:center}
+.meth p,.meth li{color:#c4d8ce;max-width:78ch}
+.meth table{border-collapse:collapse;font-size:14px;margin-top:8px}
+.meth td,.meth th{padding:5px 10px;border-bottom:1px solid #1d3a2c;text-align:right}
+.meth td:first-child,.meth th:first-child{text-align:left}
+.meth input[type=file]{background:#0a2218;border-color:#1d3a2c;color:#e8f4ee}
+.meth button{background:#0a2218;border-color:#2a5540;color:#e8f4ee}
+.okc{color:#3fd19a;font-weight:700}.bad{color:#ff8a92;font-weight:700}
+</style>
+<section class="band meth" id="metodo">
+ <div class="wrap">
+  <h2>Como o painel decide</h2>
+  <p style="margin-top:8px">Dados oficiais e estimativas ficam separados: vagas, escolas e endereços vêm de fontes oficiais; distância e tempo de rota vêm de serviços abertos de mapas; competitividade e recomendação são cálculos do painel e <b>não garantem</b> escolha ou aceitação.</p>
+  <details open><summary>Índices calculados</summary>
+   <ul>
+    <li><b>Pontuação de preferência</b>: 100 para a 1ª; cai em passos iguais até 40 na última.</li>
+    <li><b>Pontuação de distância</b>: 100 × e<sup>−d/5</sup> (d em km, por rota quando disponível): 0 km = 100, 5 km ≈ 37, 10 km ≈ 14.</li>
+    <li><b>Pontuação de vagas</b>: 100 × ln(1+v) / ln(13), limitada a 100: 1 vaga ≈ 27, 3 ≈ 54, 5 ≈ 70, 8 ≈ 86, 12 ou mais = 100. Usa só as vagas da combinação exata; nunca soma categorias.</li>
+    <li><b>Índice de competitividade (“chance estimada”)</b>: 60% pontuação de vagas + 25% profundidade da categoria na rede (quantas vagas ela tem no total) + 15% prioridade da preferência. Faixas: 70+ Muito favorável · 55–69 Favorável · 40–54 Moderada · abaixo de 40 Mais competitiva. É um índice heurístico, <b>não uma probabilidade</b>: ainda não há dados de concorrentes nem de remoções anteriores.</li>
+    <li><b>Atratividade</b> (modo Melhor equilíbrio): 40% preferência + 35% distância + 25% vagas. Sem localização, vira 60% preferência + 40% vagas.</li>
+    <li><b>Distância</b>: por rota de carro, calculada pelo serviço público OSRM sobre o OpenStreetMap (distância e tempo sem trânsito). Se o serviço estiver fora do ar, usa linha reta (e mostra a estimativa por ruas = linha reta × 1,3).</li>
+   </ul>
+   <p>Pronto para dados históricos: o código tem um ponto de entrada (<code>HIST</code>) para receber, por escola e categoria, o número de interessados em remoções anteriores. Com esses dados, o índice pode virar uma estimativa estatística de probabilidade (vagas ÷ interessados esperados).</p>
+  </details>
+  <details><summary>Localização do CEP</summary>
+   <p>O CEP é consultado no ViaCEP (endereço) e posicionado no mapa pelo Nominatim/OpenStreetMap, usando o número da casa quando informado. Se esses serviços falharem, a página usa uma tabela embutida que liga 4.379 CEPs de São Bernardo do Campo (e o CEP 09175-470, Santo André) à posição da rua: os logradouros vêm da base pública de CEPs (CEP Aberto) e a posição de cada rua vem do OpenStreetMap. Conferido com as 176 escolas de localização oficial, o erro mediano foi de 0,15 km e 95% ficaram abaixo de 0,9 km. Ruas muito longas e CEPs encontrados só pelo bairro são marcados como aproximados. Em qualquer caso, você pode arrastar o pino vermelho no mapa para o ponto exato.</p>
+  </details>
+  <details><summary>Conferência da base de vagas</summary>
+   <p>Extraída do relatório “Grade de Vagas em Processo de Atribuição” (SE-311, emitido em 14/12/2026 08:49) e conferida célula a célula com a versão reformatada: 177 escolas, 15 categorias, nenhuma divergência.</p>
+   <div class="scroll"><table id="valid"></table></div>
+  </details>
+  <details><summary>Atualizar a base de vagas</summary>
+   <p>Importe uma planilha Excel ou CSV com a coluna <b>Escola</b> (nome como no relatório) e uma coluna por código de categoria (40I, 30MEF, 30TEF, 24N, 24NEF, 30MINF, 30TINF, 30MFUND, 30TFUND, 30MTEF, 40MIEM, 40TIEM, 40MFEM, 40TFEM, 40MTEF) e, se houver, <b>Totais</b>. A página confere as somas antes de usar. A troca vale só neste navegador.</p>
+   <div class="btns"><input type="file" id="fileBase" accept=".xlsx,.xls,.csv" style="max-width:420px"><button id="bRestore">Restaurar base oficial</button></div>
+   <p id="baseMsg"></p>
+  </details>
+  <details><summary>Fontes</summary>
+   <ul>
+    <li>Vagas: Grade de Vagas · Atribuição 2027, Secretaria de Educação de São Bernardo do Campo.</li>
+    <li>Endereços e telefones: lista oficial de EMEBs do <a href="https://educacao.saobernardo.sp.gov.br/localizacao/mapa-rede.html">Portal da Educação de SBC</a> (31/07/2026).</li>
+    <li>Coordenadas das escolas: mapa oficial da rede (Google My Maps da Secretaria). EMEB Ministro Paulo Renato Costa Souza: fora da lista oficial (suspensa em 2026 para reforma); posição estimada pelo endereço, Av. Senador Vergueiro, 1301.</li>
+    <li>Mapa, geocodificação (Nominatim) e rotas (OSRM): © colaboradores do OpenStreetMap (ODbL). Endereço do CEP: ViaCEP.</li>
+   </ul>
+  </details>
+ </div>
+</section>
+
+<script src="leaflet.js"></script>
+<script>
+{
+const CATS=[
+ {k:'30MINF',m:'Educação Infantil',j:'30h',p:'Manhã'},
+ {k:'30TINF',m:'Educação Infantil',j:'30h',p:'Tarde'},
+ {k:'30MFUND',m:'Ensino Fundamental',j:'30h',p:'Manhã'},
+ {k:'30TFUND',m:'Ensino Fundamental',j:'30h',p:'Tarde'},
+ {k:'40I',m:'Integral',j:'40h',p:'Integral'},
+ {k:'40MIEM',m:'Educação Infantil – Tempo Integral',j:'40h',p:'Manhã'},
+ {k:'40TIEM',m:'Educação Infantil – Tempo Integral',j:'40h',p:'Tarde'},
+ {k:'40MFEM',m:'Ensino Fundamental – Tempo Integral',j:'40h',p:'Manhã'},
+ {k:'40TFEM',m:'Ensino Fundamental – Tempo Integral',j:'40h',p:'Tarde'},
+ {k:'24N',m:'Período Noturno',j:'24h',p:'Noite'},
+ {k:'30MEF',m:'Educação Física',j:'30h',p:'Manhã'},
+ {k:'30TEF',m:'Educação Física',j:'30h',p:'Tarde'},
+ {k:'30MTEF',m:'Educação Física',j:'30h',p:'Manhã/Tarde'},
+ {k:'24NEF',m:'Educação Física',j:'24h',p:'Noite'},
+ {k:'40MTEF',m:'Educação Física',j:'40h',p:'Manhã/Tarde'}];
+const CAT=Object.fromEntries(CATS.map(c=>[c.k,c]));
+const SHORT={'Educação Infantil':'Ed. Infantil','Ensino Fundamental':'Ens. Fundamental','Integral':'Integral','Educação Infantil – Tempo Integral':'Ed. Inf. Tempo Integral','Ensino Fundamental – Tempo Integral':'Ens. Fund. Tempo Integral','Período Noturno':'Noturno','Educação Física':'Ed. Física'};
+const OFICIAL={'40I':345,'30MEF':7,'30TEF':13,'24N':34,'24NEF':1,'30MINF':100,'30TINF':102,'30MFUND':243,'30TFUND':251,'30MTEF':6,'40MIEM':177,'40TIEM':186,'40MFEM':174,'40TFEM':175,'40MTEF':15,TOTAL:1829};
+const FX=['Muito favorável','Favorável','Moderada','Mais competitiva'];
+const FXC=['var(--g)','var(--b)','var(--y)','var(--r)'];
+const HIST=null; // futuro: {escola:{cat:{interessados:n}}} para estimativa estatística
+const ROAD=1.3;
+const KEY='remocao2027.v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('pt-BR');
+const km1=d=>d==null?'—':d.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const catLabel=c=>`${c.m} ${c.j} · ${c.p}`;
+const ord=i=>`${i}ª`;
+
+let OFF=null, SCH=[], MAP=null, CEPS=null;
+let S={cep:'',num:'',home:null,prefs:[],dmax:0,mode:'eq',gen:false,one:true,cmp:[],picks:[],showList:false,focus:null,sort:null,shown:50,f:{mod:'',per:'',jor:'',vag:'',dist:'',scope:'all'}};
+let R=[]; // entries
+let totCat={};
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify({cep:S.cep,num:S.num,home:S.home,prefs:S.prefs,dmax:S.dmax,mode:S.mode,gen:S.gen,one:S.one,cmp:S.cmp,picks:S.picks,showList:S.showList}))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)Object.assign(S,o)}catch(e){}}
+
+function hav(a,b){const R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lon-a.lon)*t,x=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function recalcTot(){totCat={};for(const c of CATS)totCat[c.k]=0;for(const s of SCH)for(const k in s.v)totCat[k]+=s.v[k]}
+
+/* ---------- scoring ---------- */
+const sPref=(r,n)=>n<=1?100:100-(r-1)*(60/(n-1));
+const sDist=d=>d==null?null:100*Math.exp(-d/5);
+const sVag=v=>Math.min(100,100*Math.log(1+v)/Math.log(13));
+const sDepth=k=>100*Math.log(1+totCat[k])/Math.log(1+Math.max(...Object.values(totCat)));
+const faixa=x=>x>=70?0:x>=55?1:x>=40?2:3;
+
+function compute(){
+ const n=S.prefs.length;R=[];
+ S.prefs.forEach((k,i)=>{const r=i+1,c=CAT[k];
+  for(const s of SCH){const v=s.v[k]||0;if(!v)continue;
+   const G=geo(s),d=G.d;
+   if(S.dmax&&d!=null&&d>S.dmax)continue;
+   const p=sPref(r,n),dv=sDist(d),vv=sVag(v);
+   const chance=HIST?null:0.60*vv+0.25*sDepth(k)+0.15*p;
+   const atr=dv==null?0.6*p+0.4*vv:0.40*p+0.35*dv+0.25*vv;
+   R.push({s,k,c,pref:r,v,d,dl:G.dl,dt:G.dt,road:G.road,p,dv,vv,chance,fx:faixa(chance),atr,nome:s.n,mod:c.m,jor:c.j,per:c.p});
+  }});
+ return R;
+}
+const MODES={
+ eq:{t:'Combina preferência (40%), distância (35%) e vagas (25%).',f:(a,b)=>b.atr-a.atr},
+ dist:{t:'Escolas mais próximas primeiro; em empate, a preferência mais alta.',f:(a,b)=>(a.d??1e9)-(b.d??1e9)||a.pref-b.pref},
+ vag:{t:'Mais vagas na combinação exata primeiro; em empate, preferência e depois distância.',f:(a,b)=>b.v-a.v||a.pref-b.pref||(a.d??1e9)-(b.d??1e9)},
+ chance:{t:'Maior índice estimado de competitividade (vagas, profundidade da categoria e prioridade); em empate, a mais próxima.',f:(a,b)=>b.chance-a.chance||(a.d??1e9)-(b.d??1e9)}};
+
+function ranked(){
+ let L=[...R].sort(MODES[S.mode].f);
+ L.forEach((e,i)=>e.rankAll=i+1);
+ return L;
+}
+
+/* ---------- UI: preferências ---------- */
+function fillCatSelect(){
+ const groups={};for(const c of CATS)(groups[c.m]=groups[c.m]||[]).push(c);
+ $('selCat').innerHTML=Object.entries(groups).map(([g,cs])=>`<optgroup label="${esc(g)}">${cs.map(c=>{const ne=SCH.filter(s=>s.v[c.k]).length;const used=S.prefs.includes(c.k);return `<option value="${c.k}" ${used?'disabled':''}>${esc(SHORT[c.m]+' '+c.j+' · '+c.p)} (${nf.format(totCat[c.k])} vagas)${used?' ✓':''}</option>`}).join('')}</optgroup>`).join('');
+ const first=[...$('selCat').options].find(o=>!o.disabled);if(first)$('selCat').value=first.value;
+}
+function renderPrefs(){
+ $('prefs').innerHTML=S.prefs.map((k,i)=>{const c=CAT[k];const ne=SCH.filter(s=>s.v[k]).length;return `<li><span class="n">${i+1}</span><span class="t">${esc(c.m)} ${esc(c.j)} · ${esc(c.p)}<small>${nf.format(totCat[k])} vagas em ${ne} escolas</small></span><span class="acts"><button class="ic" data-up="${i}" aria-label="Subir" ${i?'':'disabled'}>↑</button><button class="ic" data-dn="${i}" aria-label="Descer" ${i<S.prefs.length-1?'':'disabled'}>↓</button><button class="ic" data-rm="${i}" aria-label="Remover">✕</button></span></li>`}).join('');
+ fillCatSelect();
+}
+$('bAdd').onclick=()=>{const k=$('selCat').value;if(k&&!S.prefs.includes(k)){S.prefs.push(k);changed()}};
+$('prefs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const P=S.prefs;
+ if(b.dataset.up){const i=+b.dataset.up;[P[i-1],P[i]]=[P[i],P[i-1]]}
+ else if(b.dataset.dn){const i=+b.dataset.dn;[P[i+1],P[i]]=[P[i],P[i+1]]}
+ else if(b.dataset.rm){P.splice(+b.dataset.rm,1)}
+ changed()};
+$('dmax').oninput=()=>{S.dmax=+$('dmax').value;$('dmaxv').textContent=S.dmax?S.dmax+' km':'sem limite';changed()};
+
+/* ---------- CEP ---------- */
+const PREC=['rua (aprox. 150 m)','via longa: trecho do bairro (aproximado)','centro do bairro (aproximado)','faixa de CEP (aproximado)','endereço de escola (oficial)'];
+$('cep').oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);if(v.length>5)v=v.slice(0,5)+'-'+v.slice(5);e.target.value=v};
+$('cep').onkeydown=e=>{if(e.key==='Enter')locate()};
+$('bLoc').onclick=locate;
+async function locate(){
+ const c=$('cep').value.replace(/\D/g,'');S.cep=c;S.num=$('num').value.trim();
+ if(c.length!==8){showLoc('Digite os 8 dígitos do CEP.',true);return}
+ showLoc('<span class="muted">Consultando o CEP…</span>');
+ let via=null;
+ try{const r=await fetch(`https://viacep.com.br/ws/${c}/json/`);const j=await r.json();if(!j.erro)via=j}catch(e){}
+ if(via){
+  const tries=[];
+  if(via.logradouro)tries.push({q:{street:(S.num?S.num+' ':'')+via.logradouro,city:via.localidade,state:via.uf},pt:S.num?'endereço com número (OpenStreetMap)':'rua (OpenStreetMap)'});
+  if(S.num&&via.logradouro)tries.push({q:{street:via.logradouro,city:via.localidade,state:via.uf},pt:'rua (OpenStreetMap)'});
+  if(via.bairro)tries.push({q:{q:`${via.bairro}, ${via.localidade}, ${via.uf}`},pt:'centro do bairro (aproximado)'});
+  for(const t of tries){try{const u=new URL('https://nominatim.openstreetmap.org/search');u.search=new URLSearchParams({format:'jsonv2',limit:'1',countrycodes:'br',...t.q});const r=await fetch(u);const j=await r.json();
+    if(j&&j[0]){S.home={lat:+j[0].lat,lon:+j[0].lon,label:(via.logradouro||via.bairro||via.localidade)+(S.num?', '+S.num:''),bairro:[via.bairro,via.localidade].filter(Boolean).join(' · '),src:'cep',pt:t.pt};changed();focusHome();return}}catch(e){}}
+ }
+ if(CEPS){const h=CEPS.c[c];
+  if(h){S.home={lat:h[0],lon:h[1],prec:h[2],label:h[3]+(S.num?', '+S.num:''),bairro:h[4],src:'cep'};changed();focusHome();return}
+  if(CEPS.p[c.slice(0,5)]){const p=CEPS.p[c.slice(0,5)];S.home={lat:p[0],lon:p[1],prec:3,label:via?(via.logradouro||'CEP '+c):'CEP fora da tabela de logradouros',bairro:via?via.bairro:'faixa '+c.slice(0,5)+'-xxx',src:'cep'};changed();focusHome();return}}
+ S.home=null;showLoc(via?'Encontrei o CEP ('+[via.logradouro,via.bairro,via.localidade].filter(Boolean).join(', ')+'), mas não a posição no mapa. Marque sua casa com “Ajustar no mapa”.':'CEP não encontrado. Confira o número ou marque sua casa com “Ajustar no mapa”.',true);changed();
+}
+function showLoc(msg,err){$('loc').innerHTML=err?`<span style="color:var(--r);font-weight:600">${esc(msg)}</span>`:msg}
+function renderLoc(){
+ if(!S.home){if(!$('loc').querySelector('span'))showLoc('Nenhuma localização ainda. Digite o CEP ou clique em “Ajustar no mapa” e marque sua casa.');return}
+ const h=S.home;const pr=h.pt||(h.src==='mapa'?'ponto marcado no mapa (preciso)':PREC[h.prec]);
+ showLoc(`<b>${esc(h.label)}</b>${h.bairro?' · '+esc(h.bairro):''}<br><span class="muted">Precisão: ${esc(pr)}</span>`);
+}
+
+/* ---------- map (Leaflet + OpenStreetMap) ---------- */
+let LM=null,LG=null,adjust=false;
+const FXH=['#0e9f5a','#2563eb','#c99700','#d8343f'];
+const schoolBounds=()=>L.latLngBounds(SCH.filter(s=>s.lat!=null).map(s=>[s.lat,s.lon]));
+function initMap(){
+ LM=L.map('map',{zoomControl:false}).setView([-23.72,-46.56],12);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(LM);
+ LG=L.layerGroup().addTo(LM);
+ LM.fitBounds(schoolBounds(),{padding:[20,20]});
+ LM.on('click',e=>{if(adjust){S.home={lat:e.latlng.lat,lon:e.latlng.lng,label:'Ponto marcado no mapa'+(S.num?' (nº '+S.num+')':''),bairro:'',src:'mapa',pt:'ponto marcado no mapa (preciso)'};setAdjust(false);changed();return}$('pop').hidden=true});
+}
+const PIN='<svg width="28" height="36" viewBox="0 0 28 36"><path d="M14 35C9 27 2 21 2 13a12 12 0 1 1 24 0c0 8-7 14-12 22z" fill="#d8343f" stroke="#fff" stroke-width="2"/><circle cx="14" cy="13" r="4.5" fill="#fff"/></svg>';
+function renderMap(){
+ if(!LM)return;LG.clearLayers();
+ const best={};for(const e of R){const b=best[e.s.n];if(!b||e.atr>b.atr)best[e.s.n]=e}
+ const vmax={};for(const e of R)vmax[e.s.n]=Math.max(vmax[e.s.n]||0,e.v);
+ const active=S.gen&&S.prefs.length;
+ const L1=SCH.filter(s=>s.lat!=null);
+ const draw=(s,o)=>{const m=L.circleMarker([s.lat,s.lon],o);m.on('click',ev=>{L.DomEvent.stopPropagation(ev);clickSchool(s)});m.bindTooltip('EMEB '+s.n,{direction:'top'});m.addTo(LG)};
+ for(const s of L1){if(active&&best[s.n])continue;draw(s,active?{radius:3.5,stroke:false,fillColor:'#8d9a93',fillOpacity:.75}:{radius:5,color:'#00a86b',weight:2,fillColor:'#04140d',fillOpacity:1})}
+ if(active)for(const s of L1){const b=best[s.n];if(b)draw(s,{radius:5+Math.sqrt(vmax[s.n])*2.2,color:'#fff',weight:1.5,fillColor:FXH[b.fx],fillOpacity:.9})}
+ const fs=S.focus&&SCH.find(s=>s.n===S.focus);
+ if(fs&&fs.lat!=null)L.circleMarker([fs.lat,fs.lon],{radius:17,color:'#d8343f',weight:3,fill:false,interactive:false}).addTo(LG);
+ const seen=new Set();S.picks.forEach((k,i)=>{const n=k.slice(0,k.lastIndexOf('|'));const s=SCH.find(x=>x.n===n);if(!s||s.lat==null||seen.has(n))return;seen.add(n);
+  L.marker([s.lat,s.lon],{icon:L.divIcon({className:'pk',html:`<span>${i+1}</span>`,iconSize:[22,22],iconAnchor:[-4,26]}),interactive:false,keyboard:false}).addTo(LG)});
+ if(S.home){const h=L.marker([S.home.lat,S.home.lon],{icon:L.divIcon({className:'hm',html:PIN,iconSize:[28,36],iconAnchor:[14,35]}),draggable:true,title:'Sua casa (arraste para ajustar)'}).addTo(LG);
+  h.on('dragend',e=>{const p=e.target.getLatLng();S.home={lat:p.lat,lon:p.lng,label:'Ponto ajustado no mapa'+(S.num?' (nº '+S.num+')':''),bairro:S.home.bairro||'',src:'mapa',pt:'ponto ajustado no mapa (preciso)'};changed()})}
+ $('mleg').innerHTML=active?FX.map((f,i)=>`<span><i style="background:${FXH[i]}"></i>${f}</span>`).join('')+`<span><i style="background:#d8343f;border-radius:2px"></i>Sua casa (arraste)</span>`+(S.picks.length?`<span><i style="background:#04140d"></i>Nº = sua lista</span>`:''):`<span><i style="background:#04140d;border:2px solid #00a86b"></i>EMEB</span><span>Gere o ranking para colorir as escolas</span>`;
+}
+function clickSchool(s){S.focus=s.n;if(S.gen){renderTable();renderList()}renderMap();openPop(s,null);const row=document.querySelector('#tbl tr.cur');if(row&&window.innerWidth>980)row.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function focusHome(){if(!S.home||!LM)return;const h=S.home;const near=SCH.filter(s=>s.lat!=null).sort((a,b)=>hav(h,a)-hav(h,b)).slice(0,15);LM.fitBounds(L.latLngBounds([[h.lat,h.lon],...near.map(s=>[s.lat,s.lon])]),{padding:[30,30]})}
+$('zIn').onclick=()=>LM&&LM.zoomIn();$('zOut').onclick=()=>LM&&LM.zoomOut();
+$('zAll').onclick=()=>LM&&LM.fitBounds([[-24.05,-47.15],[-23.2,-45.75]]);$('zSbc').onclick=()=>LM&&LM.fitBounds(schoolBounds(),{padding:[20,20]});
+function setAdjust(on){adjust=on;$('mapbox').classList.toggle('adj',on);$('hint').hidden=!on;$('bAdj').textContent=on?'Cancelar ajuste':'Ajustar no mapa'}
+$('bAdj').onclick=()=>{setAdjust(!adjust);if(adjust)$('mapbox').scrollIntoView({behavior:'smooth',block:'center'})};
+
+function openPop(s){const P=$('pop');P.classList.add('dock');
+ const g=geo(s);
+ const rows=CATS.filter(c=>s.v[c.k]).map(c=>`<tr class="${S.prefs.includes(c.k)?'sel':''}"><td>${esc(catLabel(c))}${S.prefs.includes(c.k)?' · '+ord(S.prefs.indexOf(c.k)+1)+' pref.':''}</td><td>${s.v[c.k]}</td></tr>`).join('');
+ const inCmp=S.cmp.includes(s.n);
+ const dtxt=g.dl==null?'Distância pendente (informe seu CEP)':g.road?`${km1(g.d)} km por ruas · ${Math.round(g.dt)} min de carro · ${km1(g.dl)} km em linha reta`:`${km1(g.dl)} km em linha reta · ≈ ${km1(g.dl*ROAD)} km por ruas`;
+ P.innerHTML=`<button class="ic x" aria-label="Fechar">✕</button><h3>EMEB ${esc(s.n)}</h3><div class="muted">${esc(s.a)} · ${esc(s.b)}${s.tel?' · '+esc(s.tel):''}</div>${s.src!=='oficial'?'<div class="small" style="color:var(--y);font-weight:600">Posição estimada pelo endereço</div>':''}<div style="margin-top:6px"><b>${dtxt}</b></div><table>${rows}<tr><td><b>Total na escola</b></td><td>${s.t}</td></tr></table><div class="btns"><button data-cmp="${esc(s.n)}">${inCmp?'Remover da comparação':'Comparar'}</button>${S.home?`<a class="rt" href="https://www.google.com/maps/dir/?api=1&origin=${S.home.lat},${S.home.lon}&destination=${s.lat},${s.lon}" target="_blank" rel="noopener">Rota no Google Maps</a>`:''}</div>`;
+ P.hidden=false;
+}
+$('pop').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('x')){$('pop').hidden=true;return}if(b.dataset.cmp){toggleCmp(b.dataset.cmp);$('pop').hidden=true}};
+
+/* ---------- rotas (OSRM) ---------- */
+let ROUTE={},ROUTEKEY='';
+function geo(s){if(!S.home||s.lat==null)return{d:null,dl:null,dt:null,road:false};const dl=hav(S.home,s);const r=ROUTE[s.n];return r?{d:r.km,dl,dt:r.min,road:true}:{d:dl,dl,dt:null,road:false}}
+function distCell(e){if(e.d==null)return '<span class="muted">pendente</span>';return e.road?`${km1(e.d)} km<small>${Math.round(e.dt)} min de carro · ${km1(e.dl)} em linha reta</small>`:`${km1(e.d)} km<small>linha reta · ≈ ${km1(e.d*ROAD)} por ruas</small>`}
+async function loadRoutes(){
+ if(!S.home||!SCH.length)return;const key=S.home.lat.toFixed(5)+','+S.home.lon.toFixed(5);if(key===ROUTEKEY)return;ROUTEKEY=key;ROUTE={};
+ $('rmsg').textContent='Calculando distância e tempo de carro até cada escola…';
+ const pts=SCH.filter(s=>s.lat!=null);const out={};
+ try{for(let i=0;i<pts.length;i+=90){const b=pts.slice(i,i+90);
+   const url=`https://router.project-osrm.org/table/v1/driving/${S.home.lon.toFixed(6)},${S.home.lat.toFixed(6)};${b.map(s=>s.lon.toFixed(6)+','+s.lat.toFixed(6)).join(';')}?sources=0&annotations=distance,duration`;
+   const r=await fetch(url);const j=await r.json();if(j.code!=='Ok')throw new Error(j.code);
+   b.forEach((s,k)=>{const dd=j.distances[0][k+1],du=j.durations[0][k+1];if(dd!=null&&du!=null)out[s.n]={km:dd/1000,min:du/60}})}
+  if(key!==ROUTEKEY)return;ROUTE=out;$('rmsg').textContent=`Distâncias por rota de carro calculadas para ${Object.keys(out).length} escolas (OSRM/OpenStreetMap).`;renderResults()}
+ catch(e){if(key===ROUTEKEY){ROUTEKEY='';$('rmsg').textContent='Serviço de rotas indisponível agora: usando distância em linha reta.'}}
+}
+
+/* ---------- results ---------- */
+function renderSummary(){
+ const h=S.home;
+ $('sum').innerHTML=[
+  ['CEP informado',S.cep?S.cep.replace(/(\d{5})(\d{3})/,'$1-$2')+(S.num?' · nº '+S.num:''):'—'],
+  ['Localização identificada',h?(h.label+(h.bairro?' · '+h.bairro:'')):'pendente'],
+  ['Preferências cadastradas',String(S.prefs.length)],
+  ['1ª opção',S.prefs[0]?catLabel(CAT[S.prefs[0]]):'—'],
+  ['Distância máxima',S.dmax?S.dmax+' km':'sem limite']].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('');
+}
+function renderKPIs(){
+ const sch=new Set(R.map(e=>e.s.n));
+ const vag=R.reduce((a,e)=>a+e.v,0);
+ const first=new Set(R.filter(e=>e.pref===1).map(e=>e.s.n));
+ const near=S.home?new Set(R.filter(e=>e.d!=null&&e.d<=5).map(e=>e.s.n)).size:null;
+ const five=new Set(R.filter(e=>e.v>=5).map(e=>e.s.n));
+ $('kpis').innerHTML=[[sch.size,'escolas com vaga compatível'],[vag,'vagas nas suas preferências'],[first.size,'escolas com vaga na 1ª preferência'],[near==null?'—':near,near==null?'escolas a até 5 km (informe o CEP)':'escolas a até 5 km de casa'],[five.size,'escolas com 5+ vagas numa preferência']].map(([n,t])=>`<div class="kpi"><b>${typeof n==='number'?nf.format(n):n}</b><span>${t}</span></div>`).join('');
+}
+function fillFilters(){
+ const opts=(id,vals,all)=>{const cur=$(id).value;$(id).innerHTML=`<option value="">${all}</option>`+[...new Set(vals)].map(v=>`<option ${v===cur?'selected':''}>${esc(v)}</option>`).join('')};
+ const cs=S.prefs.map(k=>CAT[k]);
+ opts('fMod',cs.map(c=>c.m),'Todas');opts('fPer',cs.map(c=>c.p),'Todos');opts('fJor',cs.map(c=>c.j),'Todas');
+}
+function tableRows(){
+ const f={mod:$('fMod').value,per:$('fPer').value,jor:$('fJor').value,vag:+$('fVag').value||0,dist:$('fDist').value===''?null:+$('fDist').value,scope:$('fScope').value};
+ let L=ranked().filter(e=>(!f.mod||e.mod===f.mod)&&(!f.per||e.per===f.per)&&(!f.jor||e.jor===f.jor)&&e.v>=f.vag&&(f.dist==null||(e.d!=null&&e.d<=f.dist))&&(f.scope==='all'||(f.scope==='1'?e.pref===1:e.pref>1)));
+ if($('fOne').checked){const seen=new Set();L=L.filter(e=>!seen.has(e.s.n)&&seen.add(e.s.n))}
+ L.forEach((e,i)=>e.rank=i+1);
+ if(S.sort){const{k,dir}=S.sort;const g=e=>k==='faixa'?e.fx:k==='d'?(e.d??1e9):k==='cat'?e.mod+' '+e.per:e[k];L=[...L].sort((a,b)=>{const x=g(a),y=g(b);return (typeof x==='string'?x.localeCompare(y,'pt'):x-y)*dir})}
+ return L;
+}
+let lastRows=[];
+const keyOf=e=>e.s.n+'|'+e.k;
+const catShort=e=>`${SHORT[e.mod]} · ${e.jor} · ${e.per}`;
+function renderTable(){
+ const L=tableRows();lastRows=L;
+ const th=$('tbl').querySelectorAll('th[data-s]');th.forEach(t=>{t.removeAttribute('aria-sort');if(S.sort&&t.dataset.s===S.sort.k)t.setAttribute('aria-sort',S.sort.dir>0?'ascending':'descending')});
+ $('tbl').tBodies[0].innerHTML=L.slice(0,S.shown).map(e=>{const k=keyOf(e),pi=S.picks.indexOf(k);return `<tr class="${S.focus===e.s.n?'cur':''} ${pi>=0?'picked':''}">
+  <td><label class="pick"><input type="checkbox" data-p="${esc(k)}" ${pi>=0?'checked':''} aria-label="Escolher ${esc(e.s.n)}"><span>${pi>=0?pi+1:''}</span></label></td>
+  <td class="pos">${e.rank}</td>
+  <td><button class="esc" data-n="${esc(e.s.n)}">${esc(e.s.n)}</button><small>${esc(e.s.b)}</small></td>
+  <td>${ord(e.pref)}</td><td>${esc(catShort(e))}</td>
+  <td class="num"><b>${e.v}</b>${e.v<=2?'<small style="color:var(--r)">poucas</small>':''}</td>
+  <td class="num">${distCell(e)}</td>
+  <td><span class="pill f${e.fx}">${Math.round(e.chance)} · ${FX[e.fx]}</span><div class="bar"><i style="width:${e.chance}%;background:${FXC[e.fx]}"></i></div></td>
+  <td><input type="checkbox" data-c="${esc(e.s.n)}" ${S.cmp.includes(e.s.n)?'checked':''} aria-label="Comparar ${esc(e.s.n)}"></td></tr>`}).join('')||`<tr><td colspan="9" class="muted" style="padding:20px">Nenhuma escola com esses filtros.</td></tr>`;
+ $('bMore').hidden=L.length<=S.shown;
+ $('tblInfo').textContent=`${L.length} ${L.length===1?'linha':'linhas'} · vagas e endereços são oficiais; distância e tempo vêm de serviços de mapas; competitividade e recomendação são estimativas do painel.`;
+ renderSelbar();
+}
+function renderSelbar(){const n=S.picks.length;$('selCount').textContent=n?`${n} ${n===1?'escola escolhida':'escolas escolhidas'}`:'Nenhuma escola escolhida';$('bMyList').disabled=!n;$('bClearPick').disabled=!n;$('bMyList').textContent=S.showList?'Ver minha lista':'Gerar minha lista'}
+$('tbl').tHead.onclick=e=>{const t=e.target.closest('th[data-s]');if(!t)return;const k=t.dataset.s;S.sort=S.sort&&S.sort.k===k?(S.sort.dir>0?{k,dir:-1}:null):{k,dir:(k==='v'||k==='chance')?-1:1};renderTable()};
+$('tbl').tBodies[0].onclick=e=>{
+ const p=e.target.closest('input[data-p]');if(p){togglePick(p.dataset.p);return}
+ const c=e.target.closest('input[data-c]');if(c){toggleCmp(c.dataset.c);return}
+ const n=e.target.closest('.esc');if(n)focusSchool(n.dataset.n)};
+function togglePick(k){const i=S.picks.indexOf(k);if(i>=0)S.picks.splice(i,1);else S.picks.push(k);save();renderTable();renderList();renderMap()}
+$('bClearPick').onclick=()=>{S.picks=[];S.showList=false;save();renderTable();renderList();renderMap()};
+$('bMyList').onclick=()=>{S.showList=true;save();renderList();renderSelbar();$('painelLista').scrollIntoView({behavior:'smooth',block:'start'})};
+function focusSchool(n){const s=SCH.find(x=>x.n===n);if(!s)return;S.focus=n;renderTable();renderMap();
+ if(s.lat==null||!LM)return;LM.setView([s.lat,s.lon],Math.max(LM.getZoom(),14),{animate:false});LM.panBy([-Math.round($('mapbox').clientWidth*.15),0],{animate:false});
+ if(window.innerWidth<=980)$('mapbox').scrollIntoView({behavior:'smooth',block:'nearest'});
+ openPop(s)}
+function pickEntries(){return S.picks.map(k=>{const i=k.lastIndexOf('|');const n=k.slice(0,i),c=k.slice(i+1);const e=R.find(x=>x.s.n===n&&x.k===c);if(e)return e;const s=SCH.find(x=>x.n===n);if(!s||!CAT[c])return null;const v=s.v[c]||0;const G=geo(s),d=G.d;const cc=CAT[c];const vv=sVag(v),ch=0.6*vv+0.25*sDepth(c);return{s,k:c,c:cc,pref:null,v,d,dl:G.dl,dt:G.dt,road:G.road,chance:ch,fx:faixa(ch),atr:null,mod:cc.m,jor:cc.j,per:cc.p,out:true}}).filter(Boolean)}
+function renderList(){
+ const show=S.showList&&S.picks.length&&S.gen;$('painelLista').hidden=!show;if(!show)return;
+ const L=pickEntries();
+ $('tblLista').tBodies[0].innerHTML=L.map((e,i)=>`<tr class="${S.focus===e.s.n?'cur':''}"><td class="pos">${i+1}º</td>
+  <td><button class="esc" data-n="${esc(e.s.n)}">${esc(e.s.n)}</button><small>${esc(e.s.b)}</small></td>
+  <td>${e.pref?ord(e.pref):'<span class="muted">fora</span>'}</td><td>${esc(catShort(e))}${e.out?'<small style="color:var(--y)">fora das preferências atuais</small>':''}</td>
+  <td class="num"><b>${e.v}</b></td>
+  <td class="num">${distCell(e)}</td>
+  <td><span class="pill f${e.fx}">${Math.round(e.chance)} · ${FX[e.fx]}</span><div class="bar"><i style="width:${e.chance}%;background:${FXC[e.fx]}"></i></div></td>
+  <td><span class="acts"><button class="ic" data-lu="${i}" aria-label="Subir" ${i?'':'disabled'}>↑</button><button class="ic" data-ld="${i}" aria-label="Descer" ${i<L.length-1?'':'disabled'}>↓</button><button class="ic" data-lr="${i}" aria-label="Remover">✕</button></span></td></tr>`).join('');
+}
+$('tblLista').tBodies[0].onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('esc')){focusSchool(b.dataset.n);renderList();return}
+ const P=S.picks;if(b.dataset.lu){const i=+b.dataset.lu;[P[i-1],P[i]]=[P[i],P[i-1]]}else if(b.dataset.ld){const i=+b.dataset.ld;[P[i+1],P[i]]=[P[i],P[i+1]]}else if(b.dataset.lr){P.splice(+b.dataset.lr,1);if(!P.length)S.showList=false}
+ save();renderList();renderTable();renderMap()};
+['fMod','fPer','fJor','fVag','fDist','fScope','fOne'].forEach(id=>$(id).addEventListener('input',()=>{S.shown=50;renderTable()}));
+$('bMore').onclick=()=>{S.shown+=50;renderTable()};
+document.querySelector('.modes').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;S.mode=b.dataset.m;S.sort=null;S.shown=50;save();renderResults()};
+
+function toggleCmp(n){const i=S.cmp.indexOf(n);if(i>=0)S.cmp.splice(i,1);else{if(S.cmp.length>=5){$('cmpHint').innerHTML='<b style="color:var(--r)">Limite de cinco escolas.</b> Desmarque uma para incluir outra.';renderTable();return}S.cmp.push(n)}save();renderTable();renderCompare()}
+
+/* ---------- insights ---------- */
+function li(e,extra){return `<li><b>${esc(e.s.n)}</b><span>${extra}</span></li>`}
+function renderInsights(){
+ const best={};for(const e of R){if(!best[e.s.n]||e.atr>best[e.s.n].atr)best[e.s.n]=e}
+ const B=Object.values(best);
+ const ds=R.filter(e=>e.d!=null).map(e=>e.d).sort((a,b)=>a-b);const medD=ds.length?ds[Math.floor(ds.length/2)]:null;
+ const vs=R.map(e=>e.v).sort((a,b)=>a-b);const medV=vs.length?vs[Math.floor(vs.length/2)]:0;
+ const tag=e=>`${ord(e.pref)} pref. · ${e.v} vagas${e.d!=null?' · '+km1(e.d)+' km':''}`;
+ const ideal=B.filter(e=>medD!=null&&e.d!=null&&e.d<=medD&&e.v>=Math.max(5,medV)).sort((a,b)=>b.atr-a.atr).slice(0,6);
+ const near10=new Set([...B].filter(e=>e.d!=null).sort((a,b)=>a.d-b.d).slice(0,10).map(e=>e.s.n));
+ const strat=R.filter(e=>!near10.has(e.s.n)&&e.v>=Math.max(4,2*medV)).sort((a,b)=>b.v-a.v||(a.d??1e9)-(b.d??1e9));const sSeen=new Set();const strat2=strat.filter(e=>!sSeen.has(e.s.n)&&sSeen.add(e.s.n)).slice(0,6);
+ const c1=R.filter(e=>e.pref===1).map(e=>e.chance).sort((a,b)=>a-b);const medC1=c1.length?c1[Math.floor(c1.length/2)]:0;
+ const safe=R.filter(e=>e.pref>1&&e.fx<=1&&e.chance>medC1&&(medD==null||e.d==null||e.d<=medD)).sort((a,b)=>b.chance-a.chance||(a.d??1e9)-(b.d??1e9));const fSeen=new Set();const safe2=safe.filter(e=>!fSeen.has(e.s.n)&&fSeen.add(e.s.n)).slice(0,6);
+ const top20=[...R].sort((a,b)=>b.atr-a.atr).slice(0,20);const low=top20.filter(e=>e.v<=2).slice(0,6);
+ const box=(t,d,L,empty)=>`<div class="card"><h3>${t}</h3><p class="muted small" style="margin:0">${d}</p>${L.length?`<ul>${L.map(e=>li(e,tag(e))).join('')}</ul>`:`<p class="small" style="margin:10px 0 0">${empty}</p>`}</div>`;
+ $('ins').innerHTML=
+  box('Perto e com muitas vagas',medD==null?'Informe o CEP para cruzar distância e vagas.':`Até ${km1(medD)} km (mediana das opções) e com ${Math.max(5,medV)}+ vagas.`,ideal,'Nenhuma escola reúne as duas condições.')+
+  box('Oportunidades estratégicas','Fora das 10 mais próximas, mas com bem mais vagas que o comum nas suas preferências.',strat2,'Nenhuma escola se destaca assim.')+
+  box('Alternativas de segurança',`Preferências secundárias${medD!=null?' a até '+km1(medD)+' km':''} com competitividade acima da mediana da 1ª preferência (${Math.round(medC1)}).`,safe2,'Nenhuma alternativa secundária supera a 1ª preferência.')+
+  box('Atenção: baixa disponibilidade','Entre as 20 mais atrativas, estas têm só 1 ou 2 vagas. A disputa tende a ser maior.',low,'Nenhuma das 20 mais atrativas tem só 1 ou 2 vagas.');
+ renderScatter(medD);
+}
+function renderScatter(medD){lastMed=medD;
+ const el=$('scat');const W=el.clientWidth||700,H=el.clientHeight||340,m={l:44,r:14,t:14,b:38};
+ const P=R.filter(e=>e.d!=null);
+ if(!P.length){el.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" font-size="15">Informe o CEP para ver a relação entre distância e vagas.</text>`;return}
+ const xm=Math.max(5,Math.ceil(Math.max(...P.map(e=>e.d)))),ym=Math.max(5,Math.max(...P.map(e=>e.v)));
+ const X=d=>m.l+(W-m.l-m.r)*d/xm,Y=v=>H-m.b-(H-m.t-m.b)*v/ym;
+ let s='';const tx=xm<=10?1:xm<=20?2:5;for(let i=0;i<=xm;i+=tx)s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)"/><text x="${X(i)}" y="${H-m.b+18}" text-anchor="middle" font-size="13" fill="var(--mut)">${i}</text>`;
+ const ty=ym<=10?1:ym<=20?2:5;for(let i=0;i<=ym;i+=ty)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(i)}" y2="${Y(i)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(i)+4}" text-anchor="end" font-size="13" fill="var(--mut)">${i}</text>`;
+ if(medD!=null)s+=`<rect x="${m.l}" y="${m.t}" width="${X(medD)-m.l}" height="${Y(5)-m.t}" fill="var(--g)" opacity=".08"/>`;
+ s+=`<text x="${W-m.r}" y="${H-6}" text-anchor="end" font-size="13" fill="var(--mut)">distância (km)</text><text x="${m.l+4}" y="${m.t+14}" font-size="13" fill="var(--mut)">vagas</text>`;
+ s+=P.map(e=>`<circle cx="${X(e.d)}" cy="${Y(e.v)}" r="${7-Math.min(3,e.pref-1)}" fill="${FXC[e.fx]}" fill-opacity=".75" stroke="var(--bg)"><title>${esc(e.s.n)} · ${ord(e.pref)} pref. · ${e.v} vagas · ${km1(e.d)} km</title></circle>`).join('');
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=s;
+}
+let lastMed=null;
+new ResizeObserver(()=>{if(S.gen&&R.length)renderScatter(lastMed)}).observe($('scat'));
+
+/* ---------- compare ---------- */
+function renderCompare(){
+ const T=$('cmp');const rec=$('rec');
+ const list=S.cmp.map(n=>{const s=SCH.find(x=>x.n===n);if(!s)return null;const es=R.filter(e=>e.s.n===n).sort((a,b)=>b.atr-a.atr);return{s,e:es[0]||null,d:geo(s).d,g:geo(s)}}).filter(Boolean);
+ if(!list.length){T.innerHTML='';rec.hidden=true;$('cmpHint').textContent='Marque até cinco escolas na coluna “Comparar” do ranking ou no mapa.';return}
+ $('cmpHint').textContent=`${list.length} de 5 escolas selecionadas.`;
+ const bestI=list.reduce((bi,x,i)=>x.e&&(!list[bi].e||x.e.atr>list[bi].e.atr)?i:bi,0);
+ const row=(t,f)=>`<tr><th>${t}</th>${list.map((x,i)=>`<td class="${i===bestI&&list[bestI].e?'best':''}">${f(x)}</td>`).join('')}</tr>`;
+ T.innerHTML=`<thead><tr><th></th>${list.map(x=>`<th>${esc(x.s.n)}<div><button class="ic" data-x="${esc(x.s.n)}" aria-label="Remover ${esc(x.s.n)}">✕</button></div></th>`).join('')}</tr></thead><tbody>`+
+  row('Distância',x=>x.d==null?'pendente':x.g.road?`${km1(x.d)} km por ruas<br><span class="muted small">${Math.round(x.g.dt)} min de carro</span>`:`${km1(x.d)} km<br><span class="muted small">linha reta · ≈ ${km1(x.d*ROAD)} por ruas</span>`)+
+  row('Melhor preferência atendida',x=>x.e?`${ord(x.e.pref)} · ${esc(catLabel(x.e.c))}`:'<span class="muted">nenhuma das suas preferências</span>')+
+  row('Vagas nessa categoria',x=>x.e?`<b>${x.e.v}</b>`:'—')+
+  row('Competitividade',x=>x.e?`${Math.round(x.e.chance)} · <span class="pill f${x.e.fx}">${FX[x.e.fx]}</span>`:'—')+
+  row('Atratividade',x=>x.e?x.e.atr.toLocaleString('pt-BR',{maximumFractionDigits:1}):'—')+
+  row('Todas as suas preferências aqui',x=>{const es=R.filter(e=>e.s.n===x.s.n).sort((a,b)=>a.pref-b.pref);return es.length?es.map(e=>`${ord(e.pref)}: ${e.v}`).join(' · '):'—'})+
+  row('Total de vagas da escola',x=>x.s.t)+
+  row('Endereço',x=>`${esc(x.s.a)}<br><span class="muted small">${esc(x.s.b)}</span>`)+`</tbody>`;
+ const b=list[bestI];const fa=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:1});
+ const sec=list.filter((x,i)=>i!==bestI&&x.e).sort((p,q)=>q.e.atr-p.e.atr)[0];
+ if(b.e&&sec&&b.e.atr-sec.e.atr<1){rec.hidden=false;const pros=(x,y)=>[x.d!=null&&y.d!=null&&x.d<y.d?`está mais perto (${km1(x.d)} km contra ${km1(y.d)} km)`:'',x.e.v>y.e.v?`tem mais vagas (${x.e.v} contra ${y.e.v})`:'',x.e.pref<y.e.pref?`atende uma preferência mais alta (${ord(x.e.pref)})`:'',x.e.chance>y.e.chance+2?`tem competitividade melhor (${Math.round(x.e.chance)} contra ${Math.round(y.e.chance)})`:''].filter(Boolean).join(' e ')||'tem perfil equivalente';
+  rec.innerHTML=`<b>Empate técnico entre EMEB ${esc(b.s.n)} e EMEB ${esc(sec.s.n)}</b> (atratividade ${fa(b.e.atr)} e ${fa(sec.e.atr)}). A primeira ${pros(b,sec)}; a segunda ${pros(sec,b)}. Decida pelo critério que pesa mais para você.`}
+ else if(b.e&&list.length>1){const o=list.filter((_,i)=>i!==bestI);rec.hidden=false;
+  rec.innerHTML=`<b>Melhor equilíbrio: EMEB ${esc(b.s.n)}.</b> Atende sua ${ord(b.e.pref)} preferência com ${b.e.v} ${b.e.v===1?'vaga':'vagas'}${b.d!=null?' a '+km1(b.d)+' km':''} e tem atratividade ${b.e.atr.toLocaleString('pt-BR',{maximumFractionDigits:1})}, contra ${o.map(x=>x.e?x.e.atr.toLocaleString('pt-BR',{maximumFractionDigits:1}):'—').join(', ')} das demais. ${b.e.fx>=2?'Atenção: a competitividade estimada é '+FX[b.e.fx].toLowerCase()+'.':''}`}
+ else rec.hidden=true;
+}
+$('cmp').onclick=e=>{const b=e.target.closest('button[data-x]');if(b)toggleCmp(b.dataset.x)};
+
+/* ---------- orchestration ---------- */
+function renderResults(){
+ document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+ $('modeTxt').textContent=MODES[S.mode].t;
+ renderSummary();
+ const ok=S.gen&&S.prefs.length;
+ $('empty').hidden=!!ok;$('painelRanking').hidden=!ok;$('painelExtra').hidden=!ok;if(!ok)$('painelLista').hidden=true;
+ if(!ok){$('kpis').innerHTML='';$('resTitle').textContent='Seu ranking aparece aqui';renderMap();return}
+ compute();
+ const top=ranked()[0];
+ $('resTitle').textContent=top?`Sua melhor opção agora: EMEB ${top.s.n}`:'Nenhuma escola atende às suas preferências com esse limite de distância';
+ renderKPIs();fillFilters();renderTable();renderList();renderInsights();renderCompare();renderMap();
+}
+function changed(){renderPrefs();renderLoc();save();renderResults();loadRoutes()}
+$('bGo').onclick=()=>{if(!S.prefs.length){$('prefHint').innerHTML='<b style="color:var(--r)">Adicione ao menos uma preferência.</b>';return}
+ if($('cep').value.replace(/\D/g,'').length===8&&$('cep').value.replace(/\D/g,'')!==S.cep)locate();
+ S.gen=true;S.shown=50;changed();$('resultados').scrollIntoView({behavior:'smooth'})};
+$('bReset').onclick=()=>{S={...S,cep:'',num:'',home:null,prefs:[],dmax:0,mode:'eq',gen:false,cmp:[],picks:[],showList:false,focus:null,sort:null,shown:50};$('cep').value='';$('num').value='';$('dmax').value=0;$('dmaxv').textContent='sem limite';showLoc('Nenhuma localização ainda. Digite o CEP ou clique em “Ajustar no mapa” e marque sua casa.');changed();window.scrollTo({top:0,behavior:'smooth'})};
+$('num').onchange=()=>{S.num=$('num').value.trim();if(S.home&&S.home.src==='cep')locate();else save()};
+
+/* ---------- export ---------- */
+let DL=null;
+function exportRows(L,list){return L.map((e,i)=>({[list?'Ordem':'Ranking']:list?i+1:e.rank,Escola:'EMEB '+e.s.n,Bairro:e.s.b,Endereço:e.s.a,'Preferência':e.pref?ord(e.pref):'fora das preferências',Modalidade:e.mod,Jornada:e.jor,'Período':e.per,Vagas:e.v,'Distância linha reta (km)':e.dl==null?'':+e.dl.toFixed(1),'Distância por rota de carro (km)':e.road?+e.d.toFixed(1):'','Tempo de carro (min)':e.road?Math.round(e.dt):'','Distância por ruas estimada (km)':e.road||e.dl==null?'':+(e.dl*ROAD).toFixed(1),'Competitividade (índice estimado)':Math.round(e.chance),'Recomendação':FX[e.fx],'Atratividade':e.atr==null?'':Math.round(e.atr)}))}
+function loadJS(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function saveFile(name,data,msg){if(!DL){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);$(msg).textContent='Arquivo baixado.'}catch(e){$(msg).textContent='Não foi possível baixar. Use “Copiar como CSV”.'}return}
+ try{await DL.save({filename:name,data});$(msg).textContent='Arquivo enviado para download.'}catch(e){$(msg).textContent=e&&e.code==='declined'?'Download cancelado.':'Não foi possível baixar ('+(e&&e.code||'erro')+').'}}
+const modeName=()=>document.querySelector('.modes [aria-pressed=true]').textContent;
+async function doXlsx(list){const msg=list?'expMsgL':'expMsg';try{$(msg).textContent='Preparando planilha…';if(!window.XLSX)await loadJS('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(exportRows(list?pickEntries():lastRows,list)),list?'Minha lista':'Ranking');
+ const info=[['Remoção 2027 · gerado em',new Date().toLocaleString('pt-BR')],['CEP',S.cep],['Preferências',S.prefs.map((k,i)=>ord(i+1)+' '+catLabel(CAT[k])).join(' | ')],[list?'Ordem':'Modo',list?'Na ordem escolhida pelo professor':modeName()],['Observação','Vagas oficiais (Grade de Vagas 14/12/2026). Distância por ruas, competitividade e recomendação são estimativas e não garantem escolha.']];
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(info),'Parâmetros');
+ await saveFile(list?'minha-lista-remocao-2027.xlsx':'ranking-remocao-2027.xlsx',new Uint8Array(XLSX.write(wb,{bookType:'xlsx',type:'array'})),msg)}catch(e){$(msg).textContent='Não foi possível gerar a planilha.'}}
+async function doPdf(list){const msg=list?'expMsgL':'expMsg';try{$(msg).textContent='Preparando PDF…';if(!window.jspdf)await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');if(!window.jspdf.jsPDF.API.autoTable)await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+ const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:'a4'});
+ doc.setFontSize(16);doc.text(list?'Remoção 2027 · Minha lista de escolhas':'Remoção 2027 · Ranking de escolas',36,40);doc.setFontSize(9);
+ doc.text(`CEP ${S.cep||'—'} · ${list?'Ordem escolhida pelo professor':'Modo: '+modeName()} · ${new Date().toLocaleString('pt-BR')}`,36,56);
+ doc.text(doc.splitTextToSize('Preferências: '+S.prefs.map((k,i)=>ord(i+1)+' '+catLabel(CAT[k])).join(' | '),770),36,70);
+ const rows=exportRows(list?pickEntries():lastRows,list);const c0=list?'Ordem':'Ranking';
+ doc.autoTable({startY:90,head:[[list?'Ordem':'#','Escola','Bairro','Pref.','Modalidade','Jornada','Período','Vagas','Dist. (km)','Comp.','Recomendação']],body:rows.map(r=>[r[c0],r.Escola,r.Bairro,r['Preferência'],r.Modalidade,r.Jornada,r['Período'],r.Vagas,(r['Distância por rota de carro (km)']||r['Distância linha reta (km)']),r['Competitividade (índice estimado)'],r['Recomendação']]),styles:{fontSize:8},headStyles:{fillColor:[0,168,107],textColor:[4,20,13]}});
+ doc.setFontSize(8);doc.text('Vagas: dados oficiais. Distância, competitividade e recomendação: estimativas do painel; não garantem escolha ou aceitação.',36,doc.internal.pageSize.height-20);
+ await saveFile(list?'minha-lista-remocao-2027.pdf':'ranking-remocao-2027.pdf',doc.output('arraybuffer'),msg)}catch(e){$(msg).textContent='Não foi possível gerar o PDF.'}}
+async function doCsv(list){const msg=list?'expMsgL':'expMsg';const rows=exportRows(list?pickEntries():lastRows,list);if(!rows.length)return;const h=Object.keys(rows[0]);const csv=[h.join(';'),...rows.map(r=>h.map(k=>`"${String(r[k]).replace(/"/g,'""')}"`).join(';'))].join('\n');try{await navigator.clipboard.writeText(csv);$(msg).textContent='CSV copiado: cole no Excel.'}catch(e){$(msg).textContent='Não foi possível copiar.'}}
+$('bXlsx').onclick=()=>doXlsx(false);$('bPdf').onclick=()=>doPdf(false);$('bCsv').onclick=()=>doCsv(false);
+$('bLXlsx').onclick=()=>doXlsx(true);$('bLPdf').onclick=()=>doPdf(true);$('bLCsv').onclick=()=>doCsv(true);
+(async()=>{try{DL=await window.claude?.use?.('downloads')}catch(e){DL=null}})();
+
+/* ---------- base validation & import ---------- */
+function renderValid(){
+ const sum={};for(const c of CATS)sum[c.k]=0;let tot=0;for(const s of SCH){for(const k in s.v)sum[k]+=s.v[k];tot+=s.t}
+ const bad=SCH.filter(s=>Object.values(s.v).reduce((a,b)=>a+b,0)!==s.t);
+ $('valid').innerHTML=`<tr><th>Categoria</th><th>Na base</th><th>No relatório</th><th></th></tr>`+CATS.map(c=>`<tr><td>${esc(catLabel(c))} (${c.k})</td><td>${sum[c.k]}</td><td>${OFF?'—':OFICIAL[c.k]}</td><td>${OFF?'':sum[c.k]===OFICIAL[c.k]?'<span class="okc">✓</span>':'<span class="bad">≠</span>'}</td></tr>`).join('')+`<tr><td><b>Total geral</b></td><td><b>${nf.format(tot)}</b></td><td>${OFF?'—':nf.format(OFICIAL.TOTAL)}</td><td>${OFF?'':tot===OFICIAL.TOTAL?'<span class="okc">✓</span>':'<span class="bad">≠</span>'}</td></tr><tr><td>Escolas cuja soma das categorias ≠ total</td><td>${bad.length}</td><td></td><td>${bad.length?'<span class="bad">conferir</span>':'<span class="okc">✓</span>'}</td></tr>`;
+ $('fEsc').textContent=SCH.length;$('fVag').textContent=nf.format(tot);
+}
+const normN=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s*-\s*emeb.*$/,'').replace(/[^a-z0-9]+/g,' ').trim();
+let BASE0=null;
+$('fileBase').onchange=async e=>{const f=e.target.files[0];if(!f)return;const M=$('baseMsg');M.textContent='Lendo arquivo…';
+ try{if(!window.XLSX)await loadJS('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+  const wb=XLSX.read(await f.arrayBuffer());const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:0});
+  if(!rows.length||!('Escola' in rows[0])){M.innerHTML='<span class="bad">A planilha precisa de uma coluna “Escola”.</span>';return}
+  const idx=Object.fromEntries(SCH.map(s=>[normN(s.n),s]));const miss=[],incons=[];let ok=0;const next=JSON.parse(JSON.stringify(SCH));const nidx=Object.fromEntries(next.map(s=>[normN(s.n),s]));
+  for(const r of rows){const s=nidx[normN(r.Escola)];if(!s){if(String(r.Escola).trim()&&!/total/i.test(r.Escola))miss.push(r.Escola);continue}
+   const v={};let t=0;for(const c of CATS){const x=+r[c.k]||0;if(x<0||!Number.isInteger(x)){incons.push(r.Escola);continue}if(x)v[c.k]=x;t+=x}
+   if('Totais' in r&&+r.Totais!==t){incons.push(r.Escola+' (soma '+t+' ≠ total '+r.Totais+')');continue}s.v=v;s.t=t;ok++}
+  if(incons.length){M.innerHTML=`<span class="bad">Base não aplicada: ${incons.length} linha(s) inconsistente(s):</span> ${esc(incons.slice(0,8).join('; '))}`;return}
+  if(!BASE0)BASE0=SCH;SCH=next;OFF=true;recalcTot();renderValid();changed();
+  M.innerHTML=`<span class="okc">${ok} escolas atualizadas.</span> ${miss.length?'Não encontradas na base de endereços (ignoradas): '+esc(miss.slice(0,10).join('; ')):''}`;
+ }catch(err){M.innerHTML='<span class="bad">Não foi possível ler o arquivo.</span>'}};
+$('bRestore').onclick=()=>{if(BASE0){SCH=BASE0;BASE0=null;OFF=null;recalcTot();renderValid();changed();$('baseMsg').textContent='Base oficial restaurada.'}};
+
+/* ---------- boot ---------- */
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json()}
+load();
+$('cep').value=S.cep?S.cep.replace(/(\d{5})(\d{3})/,'$1-$2'):'';$('num').value=S.num||'';$('dmax').value=S.dmax||0;$('dmaxv').textContent=S.dmax?S.dmax+' km':'sem limite';$('fOne').checked=S.one!==false;
+$('fOne').addEventListener('change',()=>{S.one=$('fOne').checked;save()});
+(async()=>{
+ try{SCH=await getJSON('escolas.json');recalcTot();renderValid();renderPrefs();renderLoc();renderResults()}catch(e){$('loc').textContent='Não foi possível carregar a base de escolas.';return}
+ try{initMap();renderMap();if(S.home){focusHome();loadRoutes()}}catch(e){$('mapbox').insertAdjacentHTML('beforeend','<p class="hint">Mapa indisponível (sem conexão com o OpenStreetMap).</p>')}
+ try{CEPS=await getJSON('ceps.json')}catch(e){CEPS=null}
+})();
+}
+</script>
+</body>
+</html>
